@@ -1,6 +1,7 @@
 import type { SiteConfig } from '../types';
 
-export const CV_PATH = '/documents/TODO_REPLACE.pdf';
+export const CV_PATH = '/documents/Fareed_George_Front_End_CV.pdf';
+
 export const DEFAULT_SITE_URL = 'TODO_REPLACE';
 export const SITE_URL = import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL;
 export const ALLOW_INDEXING = import.meta.env.VITE_ALLOW_INDEXING === 'true';

@@ -37,7 +37,7 @@ Add a `Project` entry in `src/data/projects.ts` with a unique URL-safe `slug`, t
 
 ### Replacing the CV
 
-Place the final PDF in `public/documents/` and update `CV_PATH` in `src/data/config.ts` to its root-relative URL. The current path is a placeholder until the PDF is supplied.
+The current CV is `public/documents/Fareed_George_Front_End_CV.docx`. For a replacement, put the file in `public/documents/` and set `CV_PATH` in `src/data/config.ts` to its root-relative URL, keeping the correct file extension (for example, `.pdf` or `.docx`). The download link uses the configured filename.
 
 ## Site URL and indexing
 
@@ -54,5 +54,5 @@ Import the repository into Vercel with the default Vite settings. Configure `VIT
 
 ## Remaining replacement items
 
-- `src/data/config.ts`: `DEFAULT_SITE_URL` needs the production domain if `VITE_SITE_URL` is not set; `CV_PATH` needs the supplied CV filename.
+- `src/data/config.ts`: `DEFAULT_SITE_URL` needs the production domain if `VITE_SITE_URL` is not set.
 - `src/data/projects.ts`: EduWave challenge details and screenshot/demo content; Government Digital Applications challenge and screenshot details; Inventory Management responsibilities, interface, and screenshot details; Additional Projects role, technologies, summary, responsibilities, section title/content, and media path/alt text.
