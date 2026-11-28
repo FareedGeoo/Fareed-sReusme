@@ -1,5 +1,13 @@
-import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion';
+import {
+  Component,
+  lazy,
+  Suspense,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ErrorInfo,
+  type PropsWithChildren,
+} from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { siteConfig } from './data/config';
 import { projects } from './data/projects';
@@ -9,11 +17,34 @@ const HomePage = lazy(() => import('./pages/Home'));
 const ProjectDetailsPage = lazy(() => import('./pages/ProjectDetails'));
 const NotFoundPage = lazy(() => import('./pages/NotFound'));
 
+class RouteErrorBoundary extends Component<PropsWithChildren, { hasError: boolean }> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+    console.error('Route rendering failed.', error, errorInfo);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <section className="route-state route-state--error" role="alert">
+          This page couldn't be loaded. Please try again.
+        </section>
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
 function AppRoutes() {
   const location = useLocation();
   const previousPathname = useRef(location.pathname);
   const [pageAnnouncement, setPageAnnouncement] = useState('');
-  const shouldReduceMotion = useReducedMotion();
 
   useLayoutEffect(() => {
     if (previousPathname.current === location.pathname) {
@@ -32,7 +63,6 @@ function AppRoutes() {
           ? `${project.title} — ${siteConfig.name}`
           : `Page not found — ${siteConfig.name}`;
 
-    document.title = pageTitle;
     setPageAnnouncement(pageTitle);
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
@@ -51,37 +81,18 @@ function AppRoutes() {
         <Navigation />
         <main className="site-main" id="main-content" tabIndex={-1}>
           <Suspense
-            fallback={
-              <p className="page-status" role="status">
-                Loading page…
-              </p>
-            }
+            fallback={<div aria-label="Loading page" className="route-state" role="status" />}
           >
-            <AnimatePresence initial={false} mode="wait">
-              <motion.div
-                animate={{ y: 0 }}
-                className="route-transition"
-                exit={
-                  shouldReduceMotion
-                    ? undefined
-                    : { y: -5 }
-                }
-                initial={
-                  shouldReduceMotion
-                    ? false
-                    : { y: 7 }
-                }
-                key={location.pathname}
-                transition={{ duration: shouldReduceMotion ? 0 : 0.22 }}
-              >
+            <div className="route-transition" key={location.pathname}>
+              <RouteErrorBoundary key={location.pathname}>
                 <Routes location={location}>
                   <Route path="/" element={<HomePage />} />
                   <Route path="/projects/:slug" element={<ProjectDetailsPage />} />
                   <Route path="/not-found" element={<NotFoundPage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Routes>
-              </motion.div>
-            </AnimatePresence>
+              </RouteErrorBoundary>
+            </div>
           </Suspense>
         </main>
 
@@ -98,9 +109,7 @@ function AppRoutes() {
 function App() {
   return (
     <BrowserRouter>
-      <MotionConfig reducedMotion="user">
-        <AppRoutes />
-      </MotionConfig>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

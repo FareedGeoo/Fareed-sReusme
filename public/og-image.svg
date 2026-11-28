@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#171923"/>
+  <path d="M850 0h350v630H710z" fill="#20232f"/>
+  <path d="M846 0h7v630h-7z" fill="#5d75ff"/>
+  <circle cx="1018" cy="315" r="151" fill="none" stroke="#5d75ff" stroke-width="2" opacity=".45"/>
+  <circle cx="1018" cy="315" r="119" fill="none" stroke="#aebaff" stroke-width="1" opacity=".35"/>
+  <text x="88" y="188" fill="#aebaff" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="5">PORTFOLIO</text>
+  <text x="82" y="326" fill="#f0eee8" font-family="Arial, sans-serif" font-size="94" font-weight="700" letter-spacing="-5">Fareed George</text>
+  <rect x="88" y="372" width="64" height="5" rx="2.5" fill="#5d75ff"/>
+  <text x="88" y="444" fill="#bfc7d9" font-family="Arial, sans-serif" font-size="34" font-weight="400">Senior Front-End Developer</text>
+  <text x="88" y="548" fill="#aebaff" font-family="Arial, sans-serif" font-size="20" letter-spacing="2">CAIRO, EGYPT</text>
+</svg>

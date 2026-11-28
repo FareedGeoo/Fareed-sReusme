@@ -1,6 +1,9 @@
 import type { SiteConfig } from '../types';
 
 export const CV_PATH = '/documents/TODO_REPLACE.pdf';
+export const DEFAULT_SITE_URL = 'TODO_REPLACE';
+export const SITE_URL = import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL;
+export const ALLOW_INDEXING = import.meta.env.VITE_ALLOW_INDEXING === 'true';
 
 export const siteConfig: SiteConfig = {
   name: 'Fareed George',
@@ -10,7 +13,8 @@ export const siteConfig: SiteConfig = {
   githubUrl: 'https://github.com/FareedGeoo',
   linkedinUrl: '',
   cvPath: CV_PATH,
-  websiteDomain: 'TODO_REPLACE',
+  siteUrl: SITE_URL,
+  allowIndexing: ALLOW_INDEXING,
   availability: 'Open to Remote & On-site Opportunities',
   downloadCvLabel: 'Download CV',
   cvUnavailableMessage: 'CV unavailable.',

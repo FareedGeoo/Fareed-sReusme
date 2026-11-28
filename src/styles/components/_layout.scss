@@ -9,6 +9,37 @@
 .site-main {
   width: 100%;
   flex: 1;
+  min-height: max(24rem, 55svh);
+}
+
+.route-state {
+  display: grid;
+  min-height: max(24rem, 55svh);
+  place-items: center;
+}
+
+.route-state--error {
+  color: var(--color-text-muted);
+}
+
+.route-transition {
+  animation: route-enter 220ms ease-out both;
+}
+
+@keyframes route-enter {
+  from {
+    transform: translateY(7px);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-transition {
+    animation: none;
+  }
 }
 
 .page-width {

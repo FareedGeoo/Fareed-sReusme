@@ -1,12 +1,15 @@
 import { useEffect, useRef } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { domAnimation, LazyMotion, m, useReducedMotion } from 'framer-motion';
+import { Helmet } from 'react-helmet-async';
 import gsap from 'gsap';
 import { Link } from 'react-router-dom';
 import CVDownloadButton from '../components/CVDownloadButton';
 import ProjectMockup from '../components/ProjectMockup';
+import SeoHead from '../components/SeoHead';
 import { siteConfig } from '../data/config';
 import { experience } from '../data/experience';
 import { projects } from '../data/projects';
+import { getHomeDescription, getStructuredData } from '../data/seo';
 import { skills } from '../data/skills';
 import useGsapContext from '../hooks/useGsapContext';
 
@@ -232,7 +235,14 @@ function Home() {
   useGsapContext(pageRef, setupHomeMotion);
 
   return (
+    <LazyMotion features={domAnimation}>
     <div className="home-page" ref={pageRef}>
+      <SeoHead
+        description={getHomeDescription(siteConfig)}
+        pathname="/"
+        title={`${siteConfig.name} — ${siteConfig.title}`}
+      />
+      <HelmetStructuredData />
       <section
         aria-labelledby="home-title"
         className="home-section hero-section"
@@ -244,14 +254,14 @@ function Home() {
           <div className="hero-section__copy">
             <p className="section-kicker">{siteConfig.title}</p>
             <h1 className="hero-section__title" id="home-title">
-              <motion.span
+              <m.span
                 animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
                 transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
               >
                 {firstName}
-              </motion.span>
-              <motion.span
+              </m.span>
+              <m.span
                 animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
                 transition={{
@@ -262,23 +272,23 @@ function Home() {
               >
                 {familyName}
                 <span className="hero-section__period">.</span>
-              </motion.span>
+              </m.span>
             </h1>
-            <motion.p
+            <m.p
               animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
               className="hero-section__statement"
               initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
               transition={{ duration: 0.6, delay: 0.3 }}
             >
               {content.hero.statement}
-            </motion.p>
+            </m.p>
             <div className="hero-section__summary">
               {content.hero.supportingDescription.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
             <div className="hero-section__actions">
-              <motion.a
+              <m.a
                 className="button button--accent"
                 href="#work"
                 whileHover={shouldReduceMotion ? undefined : { scale: 1.025 }}
@@ -286,7 +296,7 @@ function Home() {
                 transition={{ duration: 0.16 }}
               >
                 {content.hero.primaryCta} <span aria-hidden="true">↗</span>
-              </motion.a>
+              </m.a>
               <CVDownloadButton
                 className="button"
                 label={content.hero.secondaryCta}
@@ -364,13 +374,13 @@ function Home() {
                   <span className="visually-hidden">
                     {content.work.viewProject}: {project.title}.
                   </span>
-                  <motion.div
+                  <m.div
                     className="project-preview__hover"
                     transition={{ duration: 0.22, ease: 'easeOut' }}
                     whileHover={shouldReduceMotion ? undefined : { y: -4, scale: 1.012 }}
                   >
                     <ProjectMockup variant={index + 1} />
-                  </motion.div>
+                  </m.div>
                 </Link>
                 <div className="project-preview__content">
                   <p className="project-preview__category">{project.category}</p>
@@ -512,6 +522,17 @@ function Home() {
         </div>
       </section>
     </div>
+    </LazyMotion>
+  );
+}
+
+function HelmetStructuredData() {
+  return (
+    <Helmet>
+      <script type="application/ld+json">
+        {JSON.stringify(getStructuredData(siteConfig))}
+      </script>
+    </Helmet>
   );
 }
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import { siteConfig } from '../data/config';
 
 interface CVDownloadButtonProps {
@@ -42,7 +42,7 @@ function CVDownloadButton({
 
   return (
     <div className="cv-download">
-      <motion.button
+      <m.button
         className={className}
         onClick={downloadCv}
         type="button"
@@ -51,7 +51,7 @@ function CVDownloadButton({
         whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
       >
         {label}
-      </motion.button>
+      </m.button>
       {cvUnavailable && (
         <p className="cv-fallback" role="status">
           {siteConfig.cvUnavailableMessage}{' '}

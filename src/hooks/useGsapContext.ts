@@ -2,16 +2,6 @@ import { useLayoutEffect, type RefObject } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-declare global {
-  interface ImportMetaEnv {
-    readonly DEV: boolean;
-  }
-
-  interface ImportMeta {
-    readonly env: ImportMetaEnv;
-  }
-}
-
 gsap.registerPlugin(ScrollTrigger);
 
 interface MotionConditions {

@@ -6,7 +6,8 @@ export interface SiteConfig {
   githubUrl: string;
   linkedinUrl: string;
   cvPath: string;
-  websiteDomain: string;
+  siteUrl: string;
+  allowIndexing: boolean;
   availability: string;
   downloadCvLabel: string;
   cvUnavailableMessage: string;
