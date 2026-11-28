@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="midnight-cobalt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171923" />
+    <title>Fareed George — Senior Front-End Developer</title>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var fallback = 'midnight-cobalt';
+        var themes = [
+          'midnight-cobalt',
+          'modern-earth',
+          'creative-digital',
+          'neo-brutalist',
+        ];
+
+        root.setAttribute('data-theme', fallback);
+
+        try {
+          var savedTheme = window.localStorage.getItem('fareed-portfolio-theme');
+          if (themes.indexOf(savedTheme) !== -1) {
+            root.setAttribute('data-theme', savedTheme);
+          }
+        } catch {
+          root.setAttribute('data-theme-storage', 'unavailable');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

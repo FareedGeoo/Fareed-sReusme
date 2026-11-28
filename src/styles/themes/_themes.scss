@@ -1,0 +1,51 @@
+html[data-theme="midnight-cobalt"] {
+  color-scheme: dark;
+  --color-background: #171923;
+  --color-surface: #20232f;
+  --color-surface-raised: #292d3b;
+  --color-border: #767676;
+  --color-accent: #5d75ff;
+  --color-accent-text: #aebaff;
+  --color-secondary-accent: #a9b2c8;
+  --color-text: #f0eee8;
+  --color-text-muted: #bfc7d9;
+}
+
+html[data-theme="modern-earth"] {
+  color-scheme: dark;
+  --color-background: #182a25;
+  --color-surface: #20362f;
+  --color-surface-raised: #2a433a;
+  --color-border: #888888;
+  --color-accent: #b9d6a4;
+  --color-accent-text: #d7edc4;
+  --color-secondary-accent: #d2a16d;
+  --color-text: #f3f0e8;
+  --color-text-muted: #d2a16d;
+}
+
+html[data-theme="creative-digital"] {
+  color-scheme: dark;
+  --color-background: #20202b;
+  --color-surface: #2a2938;
+  --color-surface-raised: #353347;
+  --color-border: #7e7e7e;
+  --color-accent: #b7a0ff;
+  --color-accent-text: #d0c2ff;
+  --color-secondary-accent: #ff977d;
+  --color-text: #f5f1fa;
+  --color-text-muted: #d4cce1;
+}
+
+html[data-theme="neo-brutalist"] {
+  color-scheme: dark;
+  --color-background: #111827;
+  --color-surface: #1b2637;
+  --color-surface-raised: #263347;
+  --color-border: #7b7b7b;
+  --color-accent: #d4ff36;
+  --color-accent-text: #e5ff9c;
+  --color-secondary-accent: #b0b4bd;
+  --color-text: #EDEDE7;
+  --color-text-muted: #a3a6ad;
+}
